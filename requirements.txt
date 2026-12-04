@@ -1,3 +1,4 @@
 ﻿Flask>=3.0,<4.0
 Werkzeug>=3.0,<4.0
 graft-pypi-swasthya-service==1.0.0
+gunicorn==23.0.0
