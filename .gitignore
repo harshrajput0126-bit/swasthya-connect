@@ -1,0 +1,19 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+*config.json
+*config.yaml
+*config.yml
+*config.txt
+backup/
+*_backup/
+graft_receiver/.graftcode_backup/
+graft_receiver_backup/
+Swasthya Connect/
+app_before_graft_integration.py

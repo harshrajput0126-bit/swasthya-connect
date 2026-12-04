@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swasthya Connect - Healthcare Management</title>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+
+  <!-- Header -->
+  <header class="border-b bg-white sticky top-0 z-40">
+    <div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2">
+      <a href="/" class="flex items-center gap-2">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 text-white font-bold text-lg shadow-sm">+</div>
+        <div>
+          <span class="block text-lg font-bold leading-none text-teal-900">Swasthya Connect</span>
+          <span class="text-[11px] font-medium text-slate-500">Unified Health Portal</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+        <button onclick="showInfo('about')" data-i18n="navAbout" class="hover:text-teal-700">About</button>
+        <button onclick="showInfo('contact')" data-i18n="navContact" class="hover:text-teal-700">Contact</button>
+        <button onclick="showInfo('contact')" data-i18n="navHelp" class="hover:text-teal-700">Help</button>
+        <button onclick="showSection('register', 'patient')" data-i18n="patientReg" class="text-teal-700 hover:underline">Patient registration</button>
+        <button onclick="showSection('register', 'doctor')" data-i18n="doctorReg" class="text-teal-700 hover:underline">Doctor registration</button>
+        <div class="inline-flex items-center gap-2">
+          <button type="button" onclick="setLang('hi')"
+            class="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:border-teal-700">
+            हिन्दी
+          </button>
+          <button type="button" onclick="setLang('en')"
+            class="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:border-teal-700">
+            English
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Server Message Alert -->
+  {% if message %}
+  <div class="mx-auto mt-4 w-full max-w-4xl px-4">
+    <div class="rounded-md bg-teal-100 border border-teal-300 px-4 py-3 text-sm font-medium text-teal-900">
+      {{ message }}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- SECTION 1: HOME PAGE -->
+  <div id="sec-home" class="{{ '' if page == 'home' else 'hidden' }} flex-1">
+    <section class="bg-gradient-to-br from-teal-900 via-teal-700 to-teal-600 text-white">
+      <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <p data-i18n="eyebrow" class="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-100">Unified health records</p>
+        <h1 data-i18n="heading" class="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
+          Connected care for patients, doctors and administrators.
+        </h1>
+        <p data-i18n="sub" class="mt-4 max-w-xl text-base text-teal-50 md:text-lg">
+          One secure place for medical history, prescriptions and appointments, with access limited by role.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button onclick="showSection('login', 'patient')" data-i18n="ctaPrimary" class="rounded-md bg-white px-5 py-3 text-base font-semibold text-teal-900 shadow-sm hover:shadow-md">
+            Sign in as patient
+          </button>
+          <button onclick="showSection('register', 'patient')" data-i18n="ctaSecondary" class="rounded-md border border-white/70 px-5 py-3 text-base font-semibold text-white hover:bg-white/10">
+            Register as new patient
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="mx-auto -mt-10 max-w-6xl px-4 pb-16">
+      <!-- 3 Portal Cards -->
+      <div class="grid gap-5 md:grid-cols-3">
+        <div onclick="showSection('login', 'patient')" class="cursor-pointer group rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-700 hover:shadow-md">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-teal-50 text-2xl"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
+          <h2 data-i18n="patientTitle" class="text-lg font-semibold text-teal-900">Patient Portal</h2>
+          <p data-i18n="patientDesc" class="mt-1.5 text-sm text-slate-600 md:text-base">View your profile, medical history, prescriptions and appointments.</p>
+          <span data-i18n="signIn" class="mt-4 inline-block text-sm font-semibold text-teal-700 group-hover:underline md:text-base">Sign in â†’</span>
+        </div>
+
+        <div onclick="showSection('login', 'doctor')" class="cursor-pointer group rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-700 hover:shadow-md">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-teal-50 text-2xl"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v5a4 4 0 0 0 8 0V3"/><path d="M8 5H5v3a7 7 0 0 0 14 0V5h-3"/><path d="M12 12v3a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="12" r="1"/></svg></div>
+          <h2 data-i18n="doctorTitle" class="text-lg font-semibold text-teal-900">Doctor Portal</h2>
+          <p data-i18n="doctorDesc" class="mt-1.5 text-sm text-slate-600 md:text-base">Manage assigned patients, record diagnoses and issue prescriptions.</p>
+          <span data-i18n="signIn" class="mt-4 inline-block text-sm font-semibold text-teal-700 group-hover:underline md:text-base">Sign in â†’</span>
+        </div>
+
+        <div onclick="showSection('login', 'admin')" class="cursor-pointer group rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-700 hover:shadow-md">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-teal-50 text-2xl"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h2 data-i18n="adminTitle" class="text-lg font-semibold text-teal-900">Administrator</h2>
+          <p data-i18n="adminDesc" class="mt-1.5 text-sm text-slate-600 md:text-base">Verify doctor registrations, manage users and review audit logs.</p>
+          <span data-i18n="signIn" class="mt-4 inline-block text-sm font-semibold text-teal-700 group-hover:underline md:text-base">Sign in â†’</span>
+        </div>
+      </div>
+
+      <!-- 4 Features -->
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex gap-3">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700" aria-hidden="true">
+<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M4 19V5M4 19h16"/>
+<path d="m7 15 4-4 3 2 5-6"/>
+</svg></span>
+          <div>
+            <h3 data-i18n="f4Title" class="text-sm font-semibold md:text-base">Audit logging</h3>
+            <p data-i18n="f4Desc" class="text-sm text-slate-600 md:text-base">Every sign-in and change is recorded.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SECTION 2: LOGIN FORM (Direct POST to Python /login) -->
+  <div id="sec-login" class="{{ '' if page == 'login' else 'hidden' }} flex-1 mx-auto w-full max-w-md px-4 py-12">
+    <div class="rounded-xl border bg-white p-6 md:p-8 shadow-sm">
+      <a href="/" class="text-sm text-teal-700 hover:underline">â† Back to Home</a>
+      <h2 id="login-title" class="mt-3 text-2xl font-bold capitalize text-teal-900">{{ role or 'Patient' }} Sign In</h2>
+<form action="/login" method="POST" class="mt-5 space-y-4">
+        <input type="hidden" name="role" id="login-role-input" value="{{ role or 'patient' }}" />
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Email Address</label>
+          <input type="email" name="email" required placeholder="Enter registered email" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Password</label>
+          <input type="password" name="password" required placeholder="Enter password" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-md bg-teal-700 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SECTION 3: REGISTER FORM (Direct POST to Python /register) -->
+  <div id="sec-register" class="{{ '' if page == 'register' else 'hidden' }} flex-1 mx-auto w-full max-w-lg px-4 py-12">
+    <div class="rounded-xl border bg-white p-6 md:p-8 shadow-sm">
+      <a href="/" class="text-sm text-teal-700 hover:underline">â† Back to Home</a>
+      <h2 id="reg-title" class="mt-3 text-2xl font-bold capitalize text-teal-900">New {{ role or 'Patient' }} Registration</h2>
+
+      <form action="/register" method="POST" class="mt-5 space-y-4">
+        <input type="hidden" name="role" id="reg-role-input" value="{{ role or 'patient' }}" />
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Full Name</label>
+          <input type="text" name="name" required placeholder="e.g. Rohan Kumar" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none" />
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="block text-sm font-medium text-slate-700">Email Address</label>
+            <input type="email" name="email" required placeholder="name@example.com" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700">Mobile Number</label>
+            <input type="tel" name="mobile" required placeholder="+91 9876543210" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none" />
+          </div>
+        </div>
+        <div id="reg-doc-field" class="{{ '' if role == 'doctor' else 'hidden' }}">
+          <label class="block text-sm font-medium text-slate-700">Medical Council Registration No. (NMC)</label>
+          <input type="text" name="reg_no" placeholder="e.g. NMC-45892" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Create Password</label>
+          <input type="password" name="password" required placeholder="Create a password" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-md bg-teal-700 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition">
+          Register Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SECTION 4: DASHBOARD (Data loaded directly from SQLite via Python) -->
+  {% if page == 'dashboard' and user %}
+  <div class="flex-1 mx-auto w-full max-w-5xl px-4 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
+      <div>
+        <span class="rounded bg-teal-100 px-2.5 py-0.5 text-xs font-bold uppercase text-teal-900">{{ user['role'] }} PORTAL</span>
+        <h2 class="mt-1 text-2xl font-bold text-slate-900">Welcome, {{ user['name'] }}</h2>
+        <p class="text-sm text-slate-500">{{ user['email'] }} Â· {{ user['mobile'] }}</p>
+      </div>
+      <a href="/" class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100">Sign Out</a>
+    </div>
+
+    <!-- PATIENT VIEW -->
+    {% if user['role'] == 'patient' %}
+    <div class="mt-6 rounded-lg border bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-teal-900">Your Digital Prescriptions</h3>
+      {% if prescriptions %}
+        <div class="mt-4 space-y-3">
+          {% for p in prescriptions %}
+          <div class="rounded-lg border p-4 bg-slate-50">
+            <p class="font-semibold text-teal-800">Doctor: {{ p['doctor_name'] }}</p>
+            <p class="text-sm mt-1"><strong>Medicines:</strong> {{ p['medicine'] }}</p>
+            <p class="text-xs text-slate-600 mt-1"><strong>Notes:</strong> {{ p['notes'] }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="mt-2 text-sm text-slate-500">à¤…à¤­à¥€ à¤¤à¤• à¤•à¥‹à¤ˆ à¤ªà¤°à¥à¤šà¥€ à¤œà¤¾à¤°à¥€ à¤¨à¤¹à¥€à¤‚ à¤¹à¥à¤ˆ à¤¹à¥ˆà¥¤ (No prescriptions found yet.)</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- DOCTOR VIEW -->
+    {% if user['role'] == 'doctor' %}
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="rounded-lg border bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-bold text-teal-900">Issue Digital Prescription</h3>
+        <form action="/add-prescription" method="POST" class="mt-4 space-y-3">
+          <input type="hidden" name="doctor_name" value="{{ user['name'] }}" />
+          <div>
+            <label class="block text-sm font-medium">Patient Registered Email</label>
+            <input type="email" name="patient_email" required placeholder="patient@example.com" class="mt-1 w-full rounded border px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Medicines & Dosage</label>
+            <textarea name="medicine" required rows="3" placeholder="e.g. Paracetamol 500mg - 1 tab after meal (3 days)" class="mt-1 w-full rounded border px-3 py-2 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Advice / Notes</label>
+            <input type="text" name="notes" placeholder="Rest for 3 days, drink warm water" class="mt-1 w-full rounded border px-3 py-2 text-sm" />
+          </div>
+          <button type="submit" class="w-full rounded bg-teal-700 py-2 text-sm font-semibold text-white hover:bg-teal-800">Save Prescription</button>
+        </form>
+      </div>
+
+      <div class="rounded-lg border bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-bold text-teal-900">Issued Prescriptions History</h3>
+        <div class="mt-4 space-y-3">
+          {% for p in prescriptions %}
+          <div class="rounded border p-3 text-sm bg-slate-50">
+            <p class="font-semibold text-teal-900">Patient: {{ p['patient_email'] }}</p>
+            <p class="text-slate-700 mt-1">{{ p['medicine'] }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- ADMIN VIEW -->
+    {% if user['role'] == 'admin' %}
+    <div class="mt-6 rounded-lg border bg-white p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-teal-900">Pending Doctor Verifications</h3>
+      {% if pending_doctors %}
+        <div class="mt-4 space-y-3">
+          {% for doc in pending_doctors %}
+          <div class="flex items-center justify-between rounded border p-3 bg-slate-50">
+            <div>
+              <p class="font-semibold">{{ doc['name'] }} ({{ doc['email'] }})</p>
+              <p class="text-xs text-slate-500">Reg No: {{ doc['reg_no'] }} Â· Mobile: {{ doc['mobile'] }}</p>
+            </div>
+            <form action="/approve-doctor/{{ doc['id'] }}" method="POST">
+              <button type="submit" class="rounded bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800">Approve Doctor</button>
+            </form>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="mt-2 text-sm text-slate-500">à¤•à¥‹à¤ˆ à¤­à¥€ à¤¡à¥‰à¤•à¥à¤Ÿà¤° à¤µà¥‡à¤°à¤¿à¤«à¤¿à¤•à¥‡à¤¶à¤¨ à¤•à¥‡ à¤²à¤¿à¤ à¤ªà¥‡à¤‚à¤¡à¤¿à¤‚à¤— à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤ (All doctors verified.)</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- SECTION 5: INFO PAGES (About / Contact / Privacy / Terms) -->
+  <div id="sec-info" class="hidden flex-1 mx-auto w-full max-w-3xl px-4 py-12">
+    <div class="rounded-xl border bg-white p-6 md:p-8 shadow-sm">
+      <a href="/" class="text-sm text-teal-700 hover:underline">â† Back to Home</a>
+      <h2 id="info-title" class="mt-3 text-2xl font-bold text-teal-900">About Swasthya Connect</h2>
+      <p id="info-body" class="mt-3 text-slate-600 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t bg-white py-6 text-center text-sm text-slate-500 mt-auto">
+    <nav class="mb-3 flex flex-wrap justify-center gap-x-6 gap-y-2">
+      <button onclick="showInfo('privacy')" data-i18n="privacy" class="hover:text-teal-700 hover:underline">Privacy Policy</button>
+      <button onclick="showInfo('terms')" data-i18n="terms" class="hover:text-teal-700 hover:underline">Terms of Use</button>
+      <button onclick="showInfo('contact')" data-i18n="navContact" class="hover:text-teal-700 hover:underline">Contact</button>
+    </nav>
+    <p data-i18n="footer">Swasthya Connect Â· Demonstration prototype with SQLite database</p>
+  </footer>
+  <script>
+    let currentLang = "en";
+    const dict = {
+      en: {
+        doctorReg: "Doctor registration", patientReg: "Patient registration",
+        navAbout: "About", navContact: "Contact", navHelp: "Help",
+        eyebrow: "Unified health records",
+        heading: "Connected care for patients, doctors and administrators.",
+        sub: "One secure place for medical history, prescriptions and appointments, with access limited by role.",
+        ctaPrimary: "Sign in as patient", ctaSecondary: "Register as new patient", signIn: "Sign in",
+        patientTitle: "Patient Portal", patientDesc: "View your profile, medical history, prescriptions and appointments.",
+        doctorTitle: "Doctor Portal", doctorDesc: "Manage assigned patients, record diagnoses and issue prescriptions.",
+        adminTitle: "Administrator", adminDesc: "Verify doctor registrations, manage users and review audit logs.",
+        f1Title: "Role-based access", f1Desc: "Each user sees only what their role allows.",
+        f2Title: "Digital prescriptions", f2Desc: "Clear medicine, dosage and duration details.",
+        f3Title: "Doctor verification", f3Desc: "New doctors are approved before access.",
+        f4Title: "Audit logging", f4Desc: "Every sign-in and change is recorded.",
+        footer: "Swasthya Connect · Demonstration prototype with SQLite database",
+        privacy: "Privacy Policy", terms: "Terms of Use", btnText: "हिन्दी"
+      },
+      hi: {
+        doctorReg: "डॉक्टर पंजीकरण", patientReg: "मरीज़ पंजीकरण",
+        navAbout: "हमारे बारे में", navContact: "संपर्क", navHelp: "सहायता",
+        eyebrow: "एकीकृत स्वास्थ्य रिकॉर्ड",
+        heading: "मरीज़ों, डॉक्टरों और प्रशासकों के लिए जुड़ी हुई देखभाल।",
+        sub: "चिकित्सा इतिहास, पर्चियों और अपॉइंटमेंट के लिए एक सुरक्षित जगह, जहाँ पहुँच भूमिका के अनुसार सीमित है।",
+        ctaPrimary: "मरीज़ के रूप में साइन इन करें", ctaSecondary: "नए मरीज़ के रूप में पंजीकरण करें", signIn: "साइन-इन",
+        patientTitle: "मरीज़ पोर्टल", patientDesc: "अपनी प्रोफ़ाइल, चिकित्सा इतिहास, पर्चियाँ और अपॉइंटमेंट देखें।",
+        doctorTitle: "डॉक्टर पोर्टल", doctorDesc: "अपने मरीज़ों को सँभालें, निदान दर्ज करें और पर्चियाँ जारी करें।",
+        adminTitle: "प्रशासक", adminDesc: "डॉक्टर पंजीकरण सत्यापित करें, उपयोगकर्ता सँभालें और ऑडिट लॉग देखें।",
+        f1Title: "भूमिका-आधारित पहुँच", f1Desc: "हर उपयोगकर्ता वही देखता है जो उसकी भूमिका अनुमति देती है।",
+        f2Title: "डिजिटल पर्चियाँ", f2Desc: "दवा, खुराक और अवधि की स्पष्ट जानकारी।",
+        f3Title: "डॉक्टर सत्यापन", f3Desc: "नए डॉक्टरों को पहुँच से पहले मंज़ूरी दी जाती है।",
+        f4Title: "ऑडिट लॉगिंग", f4Desc: "हर साइन-इन और बदलाव दर्ज किया जाता है।",
+        footer: "स्वास्थ्य कनेक्ट · SQLite डेटाबेस के साथ डेमो प्रोटोटाइप",
+        privacy: "गोपनीयता नीति", terms: "उपयोग की शर्तें", btnText: "English"
+      }
+    };
+
+    function setLang(lang) {
+      if (lang !== "hi" && lang !== "en") return;
+      currentLang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[currentLang][k]) {
+          el.textContent = dict[currentLang][k];
+        }
+      });
+    }
+
+    function toggleLang() {
+      setLang(currentLang === "en" ? "hi" : "en");
+    }
+
+    function hideAll() {
+      ["sec-home", "sec-login", "sec-register", "sec-info"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+    }
+
+    function showSection(sec, role) {
+      hideAll();
+      if (sec === "login") {
+        document.getElementById("sec-login").classList.remove("hidden");
+        document.getElementById("login-role-input").value = role;
+        document.getElementById("login-title").textContent = role + " Sign In";
+      } else if (sec === "register") {
+        document.getElementById("sec-register").classList.remove("hidden");
+        document.getElementById("reg-role-input").value = role;
+        document.getElementById("reg-title").textContent = "New " + role + " Registration";
+        document.getElementById("reg-doc-field").classList.toggle("hidden", role !== "doctor");
+      }
+    }
+
+    function showInfo(type) {
+      hideAll();
+      const map = {
+        about: ["About Swasthya Connect", "Swasthya Connect is a unified healthcare management portal connecting patients, verified doctors, and administrators directly with a local SQLite database."],
+        contact: ["Contact & Help Desk", "For support regarding patient records or doctor verification, contact support@swasthyaconnect.in or call 1800-000-0000."],
+        privacy: ["Privacy Policy", "All medical records and digital prescriptions are stored securely with strict role-based access controls."],
+        terms: ["Terms of Use", "This portal is a demonstration healthcare management system built for academic and workflow preview purposes."]
+      };
+      document.getElementById("info-title").textContent = map[type][0];
+      document.getElementById("info-body").textContent = map[type][1];
+      document.getElementById("sec-info").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
